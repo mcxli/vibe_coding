@@ -1,0 +1,178 @@
+openapi: 3.0.3
+info:
+  title: Vibe Coding API
+  description: Rails + React + PostgreSQLで構築されたVibe CodingアプリケーションのAPI仕様書
+  version: 1.0.0
+  contact:
+    name: Vibe Coding Team
+  license:
+    name: MIT
+servers:
+  - url: http://localhost:3000
+    description: 開発環境
+  - url: https://api.vibecoding.com
+    description: 本番環境
+paths:
+  /api/v1/hello:
+    get:
+      summary: Hello API
+      description: アプリケーションの動作確認用のHello APIエンドポイント
+      operationId: getHello
+      tags:
+        - Hello
+      responses:
+        '200':
+          description: 成功レスポンス
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: 挨拶メッセージ
+                    example: "こんにちは！Rails APIへようこそ！"
+                  status:
+                    type: string
+                    description: ステータス
+                    example: "success"
+                  time:
+                    type: string
+                    format: date-time
+                    description: サーバー時刻
+                    example: "2024-01-01T00:00:00.000Z"
+                required:
+                  - message
+                  - status
+                  - time
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hello/index:
+    get:
+      summary: Hello Index API
+      description: Hello APIのインデックスエンドポイント（/api/v1/helloと同じ）
+      operationId: getHelloIndex
+      tags:
+        - Hello
+      responses:
+        '200':
+          description: 成功レスポンス
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: 挨拶メッセージ
+                    example: "こんにちは！Rails APIへようこそ！"
+                  status:
+                    type: string
+                    description: ステータス
+                    example: "success"
+                  time:
+                    type: string
+                    format: date-time
+                    description: サーバー時刻
+                    example: "2024-01-01T00:00:00.000Z"
+                required:
+                  - message
+                  - status
+                  - time
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /up:
+    get:
+      summary: ヘルスチェック API
+      description: アプリケーションの健康状態を確認するためのヘルスチェックエンドポイント
+      operationId: getHealthCheck
+      tags:
+        - Health
+      responses:
+        '200':
+          description: アプリケーションが正常に動作している
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "OK"
+        '500':
+          description: アプリケーションでエラーが発生している
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "ERROR"
+  /:
+    get:
+      summary: ルートエンドポイント
+      description: アプリケーションのルートパス（/api/v1/helloにリダイレクト）
+      operationId: getRoot
+      tags:
+        - Hello
+      responses:
+        '200':
+          description: 成功レスポンス
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: 挨拶メッセージ
+                    example: "こんにちは！Rails APIへようこそ！"
+                  status:
+                    type: string
+                    description: ステータス
+                    example: "success"
+                  time:
+                    type: string
+                    format: date-time
+                    description: サーバー時刻
+                    example: "2024-01-01T00:00:00.000Z"
+                required:
+                  - message
+                  - status
+                  - time
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: エラーメッセージ
+          example: "Internal Server Error"
+        status:
+          type: integer
+          description: HTTPステータスコード
+          example: 500
+      required:
+        - error
+        - status
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API認証用のキー（将来の拡張用）
+tags:
+  - name: Hello
+    description: Hello API関連のエンドポイント
+  - name: Health
+    description: ヘルスチェック関連のエンドポイント 
