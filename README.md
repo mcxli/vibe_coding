@@ -4,5 +4,5 @@
 - Rails + React + PostgreSQL
 
 ## 作成方法
-- Cursor + superwisperで作成
+- Claude Code + Aqua Voiceで作成
 - ほぼキーボードを使わないようにする
